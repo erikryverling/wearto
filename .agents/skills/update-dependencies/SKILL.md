@@ -1,41 +1,41 @@
 ---
 name: update-dependencies
-description: Updates the project dependencies
+description: Updates Gradle and library versions in the project.
+disable-model-invocation: true
 ---
 
-# 1. Research new updates
-1. Use https://gradle.org to search for Gradle updates, including Gradle plugins
-2. Use https://mvnrepository.com to search for dependency updates
-3. Analyze `libs.versions.toml` and `gradle-wrapper.properties`
-4. Read the comment in `libs.versions.toml` and `gradle-wrapper.properties` and honor the notes taken to
-   decide if a dependency should be updated to it's latest version or remain on a certain version for compatibility reasons
+## Version policy
 
-# 2. Update dependencies
-- Update all dependencies in `libs.versions.toml` and `gradle-wrapper.properties`
-- Always prefer stable version of dependencies, if possible
-   - Prioritize `rc` over `beta` and `alpha`
-- If Gradle fails to resolve newly released versions that are confirmed to exist, use the `--refresh-dependencies` flag (e.g., `./gradlew assembleDebug --refresh-dependencies`)
-- Add comments to `libs.versions.toml` and `gradle-wrapper.properties` on the versions you decide not to update with an explanation why (usually due to compatibility issues)
+- **Target files:** `gradle/libs.versions.toml` (including any inline library or plugin versions) and `gradle/wrapper/gradle-wrapper.properties`.
+- **Stability order:** Prefer the latest stable release; if only pre-releases exist, prefer `rc` > `beta` > `alpha`.
+- **Intentional pins:** Honor existing inline `#` comments documenting compatibility or coupling constraints. When holding a version back, add an inline `#` comment explaining why.
+- **Registry cache:** If Gradle fails to resolve a newly published version confirmed upstream, pass `--refresh-dependencies` (for example, `./gradlew assembleDebug --refresh-dependencies`).
 
-# 3. Verify updates
-1. Run `./gradlew assembleDebug` and fix any compilation errors
-2. Run all tests with `./gradlew test`. Fix any issues caused by failing tests. Never change the tests
-   themself.
-3. Verify app start(s)
-    1. Start the Pixel_9_Pro_API_36 Android emulator
-    2. Build the app with ./gradlew assembleDebug
-    3. Install the build APK with adb install
-    4. Verify the app is running and doesn't crash
-    5. Start the Wear_OS_Small_Round_API_36 Android emulator
-    6. Build the app with ./gradlew assembleDebug
-    7. Install the build APK with adb install
-    8. Verify the app is running and doesn't crash
+## Steps
 
-# 4. Verify that all potential version updates have been addressed
-Verify that all versions in `libs.versions.toml` and `gradle-wrapper.properties` that have a newer version available
-either are at their latest version or has a comment explaining why it wasn't updated
+### 1. Research and update versions
 
-# 5. Final step
-- Summarize all changes in `libs.versions.toml` and `gradle-wrapper.properties` and let the user approve them
-- When approved create a commit for the changes with title "Update dependencies"
-- Push the changes
+1. Check upstream releases for Gradle (`gradle.org`), Gradle plugins (`plugins.gradle.org`), Google Maven (`maven.google.com`), and Maven Central (`mvnrepository.com` or `repo1.maven.org`).
+2. Update every version in both target files per the version policy.
+
+Done when every version in both target files is either at its latest eligible release or annotated with an inline `#` comment explaining the pin.
+
+### 2. Verify build, lint, and tests
+
+1. Run `./gradlew check`.
+2. Resolve compilation, lint, or test failures in production code or by pinning the breaking dependency with an inline `#` comment, keeping existing tests intact.
+
+Done when `./gradlew check` passes with existing tests unmodified.
+
+### 3. Smoke-test both apps on emulators
+
+1. Build both debug APKs with `./gradlew assembleDebug`.
+2. Start `Pixel_9_Pro_API_36` (mobile) and `Wear_OS_Small_Round_API_36` (Wear OS). Pass `-s <serial>` to `adb` when multiple devices are attached.
+3. Install each debug APK onto its matching emulator, launch `se.yverling.wearto.debug`, and confirm the process stays alive with no fatal exception in `logcat`.
+
+Done when both apps launch and remain running crash-free on their respective emulators.
+
+### 4. Summarize and land
+
+1. Present a concise summary of all updated and newly pinned versions, then wait for explicit user approval.
+2. Once approved, commit the changes with the title `Update dependencies` and push.
