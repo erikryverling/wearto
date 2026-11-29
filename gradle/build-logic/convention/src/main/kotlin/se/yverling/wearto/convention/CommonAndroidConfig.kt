@@ -10,7 +10,11 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 
 internal fun Project.commonAndroidConfig() {
     extensions.configure<CommonExtension> {
-        compileSdk = Versions.compileSdk
+        compileSdk {
+            version = release(Versions.compileSdk) {
+                minorApiLevel = Versions.compileSdkMinor
+            }
+        }
 
         defaultConfig.apply {
             minSdk = Versions.minSdk

@@ -4,5 +4,6 @@ object Versions {
 
     const val minSdk = 31
     const val compileSdk = 37
+    const val compileSdkMinor = 2
     const val jvm = "21"
 }
