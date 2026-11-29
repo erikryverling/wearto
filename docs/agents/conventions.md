@@ -1,17 +1,15 @@
 # Development Conventions
 
-Technology stack and implementation conventions for WearTo.
+## Storage
 
-## Storage Strategy
+- **Item lists:** Room databases in `:mobile:data:items` and `:wear:data:items`.
+- **Auth token (`:mobile:data:token`):** AndroidX DataStore (`TokenDataSource`, `token_v1.json`) storing `StoredTokenState` encrypted with Tink AEAD (`AeadSerializer` + `TokenAeadManager`, AES256-GCM). `LegacyTokenDataSource` and `CryptoManager` (AES-CBC) remain only as temporary pre-AEAD upgrade migration code.
+- **Project settings (`:mobile:data:settings`):** AndroidX DataStore (`ProjectDataStore`) serialized with Protobuf (`project.proto`).
 
-- **Item Lists:** Room database for local caching in `mobile:data:items` and `wear:data:items`.
-- **Auth Token:** AndroidX DataStore (`TokenDataSource`) storing a JSON-serialized nullable token string encrypted with AES-CBC (`CryptoManager`).
-- **Project Settings:** AndroidX DataStore (`ProjectDataStore`) serialized via Protobuf (`project.proto`).
+## Stack
 
-## Implementation Stack
-
-- **Dependency Injection:** Hilt (`@HiltViewModel`, `@Inject`).
-- **Networking:** Ktor client with ContentNegotiation and Kotlinx Serialization on mobile (`mobile:common:network`). Wear communicates with mobile over Google Play Services Wearable `DataClient`.
-- **UI:** Jetpack Compose (Material 3 for mobile; Wear Compose and Horologist for Wear OS).
-- **State Management:** ViewModels with observable UI state expose `StateFlow`. Command-only ViewModels execute suspend functions directly without holding state.
+- **DI:** Hilt (`@HiltViewModel`, `@Inject`).
+- **Networking & sync:** Ktor client with ContentNegotiation and Kotlinx Serialization on mobile (`:mobile:common:network`); Google Play Services Wearable `DataClient` between mobile and Wear OS.
+- **UI:** Jetpack Compose (Material 3 on mobile; Wear Compose Material 3 and Horologist on Wear OS).
+- **State management:** ViewModels with observable UI state expose `StateFlow`; command-only ViewModels expose `suspend` functions directly without holding state.
 - **Logging:** Timber (`Timber.d(...)`, `Timber.e(...)`).

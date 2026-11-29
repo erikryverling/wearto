@@ -1,21 +1,19 @@
 # Releasing
 
-Procedures and publishing scripts for WearTo applications.
+Obtain explicit user approval before running either release script.
 
-## Release Commands
+## Commands
 
 - **Mobile:** `./bin/release-mobile <version>`
 - **Wear OS:** `./bin/release-wear <version>`
 
-Both scripts accept a semantic version argument (e.g. `2.1.0`).
+Both take a semantic version (`X.Y.Z`, e.g., `2.1.0`) and require a clean working tree (each script runs `git commit -am`, which commits all tracked modifications).
 
-## Side Effects & Approval
+## Side Effects
 
-Executing either release script performs destructive remote and publishing operations:
-1. Increments `versionCode` and updates `versionName` in module `build.gradle.kts`.
-2. Commits the version bump and pushes directly to `origin`.
-3. Creates and pushes a git tag (`m<version>` or `w<version>`).
-4. Updates and commits `Gemfile.lock`.
-5. Invokes Fastlane to build the release App Bundle (`.aab`) and upload directly to Google Play Store tracks.
-
-**Hard rule:** Always obtain explicit user approval before executing `./bin/release-mobile` or `./bin/release-wear`.
+Each script performs irreversible remote and publishing steps:
+1. Increments `versionCode` and sets `versionName` in `mobile/app/build.gradle.kts` or `wear/app/build.gradle.kts`.
+2. Commits the version bump and pushes to `origin`.
+3. Creates and pushes git tag `m<version>` or `w<version>`.
+4. Runs `bundle update`, commits `Gemfile.lock` if changed, and pushes.
+5. Runs Fastlane (`release_mobile` or `release_wear`) to build a release `.aab` and upload to Google Play.

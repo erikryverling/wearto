@@ -1,20 +1,15 @@
-# Testing Practices
+# Testing
 
-Guidelines and frameworks for testing mobile and wear modules.
+Project-specific test stack and conventions (see global testing conventions for `Should`-format naming and the fakes-over-mocks hierarchy).
 
-## Strategy
+## Stack
 
-- **Fakes over Mocks:** Prefer creating lightweight in-memory fake implementations over mock frameworks for new and refactored tests.
-- **Existing Tests:** Existing unit tests use MockK (`@RelaxedMockK`, `coEvery`, `coVerify`) and can be refactored toward fakes incrementally.
-
-## Frameworks & Tooling
-
-- **Runner:** JUnit Jupiter on the JUnit Platform (`org.junit.jupiter.api.Test`).
-- **Assertions:** Kotest Assertions (`shouldBe`, `shouldContain`, etc.).
-- **Flow Testing:** Turbine (`test { ... }`).
+- **Runner:** JUnit Jupiter on the JUnit Platform (`org.junit.jupiter.api.Test`), configured by convention plugins.
+- **Assertions & flows:** Kotest Assertions (`shouldBe`, `shouldContain`) and Turbine (`test { ... }`).
+- **Coroutine dispatcher:** `MainDispatcherExtension` from `:test:utils`.
 - **Mocking:** MockK (`io.mockk`).
 
-## Scope & Conventions
+## Repo Status & Scope
 
-- Focus unit tests on ViewModels, Repositories, and data/model mapping logic.
-- Use `should`-format test names describing expected behavior under specific conditions.
+- **Legacy mocks:** Older unit tests use MockK (`@RelaxedMockK`, `coEvery`, `coVerify`); migrate them toward in-memory fakes incrementally and write new tests with fakes.
+- **Focus:** Unit test ViewModels, Repositories, and data/model mapping logic.
