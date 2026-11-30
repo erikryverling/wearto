@@ -8,7 +8,7 @@ import java.io.InputStream
 import java.io.OutputStream
 
 internal object TokenStateSerializer : Serializer<StoredTokenState> {
-    override val defaultValue: StoredTokenState = StoredTokenState.Unset
+    override val defaultValue: StoredTokenState = StoredTokenState.Absent
 
     override suspend fun readFrom(input: InputStream): StoredTokenState {
         val bytes = input.readBytes()

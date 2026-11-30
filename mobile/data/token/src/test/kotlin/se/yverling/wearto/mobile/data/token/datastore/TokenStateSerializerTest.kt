@@ -13,8 +13,8 @@ import java.io.ByteArrayOutputStream
 private class TokenStateSerializerTest {
 
     @Test
-    fun `defaultValue should be Unset`() {
-        TokenStateSerializer.defaultValue shouldBe StoredTokenState.Unset
+    fun `defaultValue should be Absent`() {
+        TokenStateSerializer.defaultValue shouldBe StoredTokenState.Absent
     }
 
     @Test

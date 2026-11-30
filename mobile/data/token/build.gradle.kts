@@ -6,14 +6,9 @@ plugins {
 
 dependencies {
     implementation(libs.datastore)
-    implementation(libs.datastore.preferences)
     implementation(libs.datastore.tink)
     implementation(libs.tink.android)
     implementation(libs.kotlinx.serialization)
-
-    androidTestImplementation(libs.androidTest.core)
-    androidTestImplementation(libs.androidTest.ext.junit)
-    androidTestImplementation(libs.androidTest.runner)
 }
 
 android {

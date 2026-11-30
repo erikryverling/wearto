@@ -33,12 +33,10 @@ internal class TokenDataSourceImpl(
         )
     )
 
-    override val stateFlow: Flow<StoredTokenState> = dataStore.data
-
-    override val tokenFlow: Flow<String?> = stateFlow.map { state ->
+    override val tokenFlow: Flow<String?> = dataStore.data.map { state ->
         when (state) {
             is StoredTokenState.Present -> state.token
-            is StoredTokenState.Absent, is StoredTokenState.Unset -> null
+            is StoredTokenState.Absent -> null
         }
     }
 

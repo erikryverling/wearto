@@ -3,7 +3,7 @@
 ## Storage
 
 - **Item lists:** Room databases in `:mobile:data:items` and `:wear:data:items`.
-- **Auth token (`:mobile:data:token`):** `TokenDataSource` persists `StoredTokenState` in Tink AEAD-encrypted AndroidX DataStore (`AeadSerializer` + `TokenAeadManager`, `token_v1.json`). Leave `LegacyTokenDataSource` and `CryptoManager` (AES-CBC) untouched as temporary pre-AEAD upgrade migration code.
+- **Auth token (`:mobile:data:token`):** `TokenDataSource` persists `StoredTokenState` in Tink AEAD-encrypted AndroidX DataStore (`AeadSerializer` + `TokenAeadManager`, `token_v1.json`).
 - **Project settings (`:mobile:data:settings`):** `ProjectDataStore` persists Protobuf (`project.proto`) via AndroidX DataStore.
 
 ## Stack

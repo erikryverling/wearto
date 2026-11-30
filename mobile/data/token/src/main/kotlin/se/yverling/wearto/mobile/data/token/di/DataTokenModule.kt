@@ -10,8 +10,6 @@ import se.yverling.wearto.mobile.data.token.TokenRepository
 import se.yverling.wearto.mobile.data.token.TokenRepositoryImpl
 import se.yverling.wearto.mobile.data.token.crypto.TokenAead
 import se.yverling.wearto.mobile.data.token.crypto.TokenAeadManager
-import se.yverling.wearto.mobile.data.token.datastore.LegacyTokenDataSource
-import se.yverling.wearto.mobile.data.token.datastore.LegacyTokenDataSourceImpl
 import se.yverling.wearto.mobile.data.token.datastore.TokenDataSource
 import se.yverling.wearto.mobile.data.token.datastore.TokenDataSourceImpl
 import javax.inject.Singleton
@@ -22,10 +20,6 @@ internal abstract class DataTokenModule {
     @Binds
     @Singleton
     abstract fun bindTokenDataSource(impl: TokenDataSourceImpl): TokenDataSource
-
-    @Binds
-    @Singleton
-    abstract fun bindLegacyTokenDataSource(impl: LegacyTokenDataSourceImpl): LegacyTokenDataSource
 
     @Binds
     @Singleton

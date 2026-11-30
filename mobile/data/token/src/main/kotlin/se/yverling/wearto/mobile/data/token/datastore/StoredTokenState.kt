@@ -7,10 +7,6 @@ import kotlinx.serialization.Serializable
 @Serializable
 internal sealed interface StoredTokenState {
     @Serializable
-    @SerialName("unset")
-    data object Unset : StoredTokenState
-
-    @Serializable
     @SerialName("absent")
     data object Absent : StoredTokenState
 
