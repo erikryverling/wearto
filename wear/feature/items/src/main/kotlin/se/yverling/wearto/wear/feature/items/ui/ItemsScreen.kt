@@ -27,6 +27,7 @@ import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineBreak
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
 import androidx.wear.compose.foundation.lazy.items
 import androidx.wear.compose.material3.Button
 import androidx.wear.compose.material3.ButtonDefaults
@@ -34,7 +35,6 @@ import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.Text
 import androidx.wear.tooling.preview.devices.WearDevices
 import com.google.android.horologist.annotations.ExperimentalHorologistApi
-import com.google.android.horologist.compose.layout.ScalingLazyColumn
 import com.google.android.horologist.compose.layout.ScalingLazyColumnState
 import com.google.android.horologist.compose.layout.rememberResponsiveColumnState
 import com.google.android.horologist.compose.material.ChipIconWithProgress
@@ -93,7 +93,16 @@ private fun ItemsList(
         modifier = modifier
             .fillMaxSize()
             .background(Color.Black),
-        columnState = columnState,
+        state = columnState.state,
+        contentPadding = columnState.contentPadding,
+        reverseLayout = columnState.reverseLayout,
+        verticalArrangement = columnState.verticalArrangement,
+        horizontalAlignment = columnState.horizontalAlignment,
+        userScrollEnabled = columnState.userScrollEnabled,
+        scalingParams = columnState.scalingParams,
+        anchorType = columnState.anchorType,
+        autoCentering = columnState.autoCentering,
+        rotaryScrollableBehavior = rememberCrownScalingScrollBehavior(columnState.state),
     ) {
         items(items) { itemUi ->
             val animationTargetValue = when (itemUi.state) {
