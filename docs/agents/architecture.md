@@ -5,13 +5,15 @@ Feature-based multi-module architecture separating mobile, Wear OS, and shared i
 ## Module Seams
 
 - **App entry points (`:mobile:app`, `:wear:app`):** Application setup, navigation hosts, and Wearable `DataLayerListenerService` receivers.
-- **Sync seam (`:mobile:data:items` ↔ `:wear:data:items`):** `:mobile:data:items` caches mobile items in Room and pushes presets via `ItemsSyncPublisher`; `:wear:data:items` receives them via `ItemSyncClient` and caches them in its own Room database.
+- **Items & sync seam (`:mobile:data:items` ↔ `:wear:data:items`):** `:mobile:data:items` pushes preset items via `ItemsSyncPublisher`; `:wear:data:items` receives them via `ItemSyncClient`.
+- **Task submission (`:mobile:data:item`):** Singular module that posts individual tasks to Todoist (`TasksEndpoint` / `ItemRepository`), separate from `:mobile:data:items`.
 - **Shared mobile networking (`:mobile:common:network`):** Ktor client configuration and shared auth/network exceptions (`InvalidTokenException`, `NoTokenException`, `NetworkException`).
-- **UI modules:** Place cross-platform components (such as `LoadingScreen`) in `:common:ui`; place platform-specific themes and components in `:mobile:common:design-system` or `:wear:common:design-system`.
-- **Build configuration:** `buildSrc/src/main/kotlin/Versions.kt` defines SDK and JVM versions (`minSdk`, `compileSdk`, `targetSdkMobile`, `targetSdkWear`, `jvm`); `gradle/build-logic` defines the `libs.plugins.convention.*` plugins applied in module `build.gradle.kts` files.
-- **Test utilities (`:test:utils`):** Shared test helpers (such as `MainDispatcherExtension`), wired into modules by convention plugins.
+- **Build configuration:** `buildSrc/src/main/kotlin/Versions.kt` holds SDK and JVM versions and is compiled directly into `gradle/build-logic` (`convention/build.gradle.kts`), which defines the `libs.plugins.convention.*` plugins.
+- **Test utilities (`:test:utils`):** Shared test helpers, wired into modules automatically by convention plugins.
 
 ## Placement Rules
 
-- Add features under `mobile/feature/<name>` or `wear/feature/<name>`.
-- Place data sources and repositories under `mobile/data/<name>` or `wear/data/<name>`.
+- **Features:** Place under `mobile/feature/<name>` or `wear/feature/<name>`.
+- **Data:** Place data sources and repositories under `mobile/data/<name>` or `wear/data/<name>`.
+- **UI:** Place cross-platform components (such as `LoadingScreen`) in `:common:ui`; place platform-specific themes and components in `:mobile:common:design-system` or `:wear:common:design-system`.
+- **Test helpers:** Place shared test helpers in `:test:utils`.

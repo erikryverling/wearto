@@ -4,12 +4,11 @@ Project-specific test stack and conventions (see global testing conventions for 
 
 ## Stack
 
-- **Runner:** JUnit Jupiter on the JUnit Platform (`org.junit.jupiter.api.Test`), configured by convention plugins.
+- **Runner:** JUnit Jupiter (`org.junit.jupiter.api.Test`), configured on the JUnit Platform by convention plugins.
 - **Assertions & flows:** Kotest Assertions (`shouldBe`, `shouldContain`) and Turbine (`test { ... }`).
-- **Coroutine dispatcher:** `MainDispatcherExtension` from `:test:utils`.
-- **Mocking:** MockK (`io.mockk`).
+- **Coroutine dispatcher:** Annotate coroutine tests with `@ExtendWith(MainDispatcherExtension::class)` from `:test:utils`.
 
-## Repo Status & Scope
+## Fakes, Legacy Mocks & Scope
 
-- **Legacy mocks:** Older unit tests use MockK (`@RelaxedMockK`, `coEvery`, `coVerify`); migrate them toward in-memory fakes incrementally and write new tests with fakes.
-- **Focus:** Unit test ViewModels, Repositories, and data/model mapping logic.
+- **Fakes & MockK:** Write new tests with in-memory fakes (using MockK `io.mockk` only when a mock fits the global fakes-over-mocks rule); migrate older `@RelaxedMockK` tests toward fakes incrementally.
+- **Scope:** Unit test ViewModels, Repositories, and data/model mapping logic.

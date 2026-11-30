@@ -1,13 +1,15 @@
 # Releasing
 
-Obtain explicit user approval before running either release script.
+## Preconditions
+
+- Obtain explicit user approval before running either release script.
+- Confirm `git status` shows a clean working tree (each script runs `git commit -am`, committing all tracked modifications).
+- Pass a semantic version `X.Y.Z` (e.g., `2.1.0`).
 
 ## Commands
 
 - **Mobile:** `./bin/release-mobile <version>`
 - **Wear OS:** `./bin/release-wear <version>`
-
-Both take a semantic version (`X.Y.Z`, e.g., `2.1.0`) and require a clean working tree (each script runs `git commit -am`, which commits all tracked modifications).
 
 ## Side Effects
 
